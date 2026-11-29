@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achados e Perdidos</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+  <!--Skip Link-->
+  <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
+
+  <header>
+    <h1>Achados e Perdidos</h1>
+    <p>Consulte no sistema se seu objeto foi cadastrado ou cadastre um objeto encontrado.Produtos são retirados e armazenados na secretaria.</p>
+    <p>Caso tenha achado um objeto, cadastre o item e leve na secretaria.</p>
+  </header>
+
+  <!-- Navegação -->
+  <nav aria-label="Menu principal">
+    <ul>
+      <li><a href="#secao-encontrados">Objetos Encontrados</a></li>
+      <li><a href="#secao-perdidos">Objetos Perdidos</a></li>
+      <li><a href="#secao-registro">Registrar Objeto</a></li>
+    </ul>
+  </nav>
+
+  <!--Conteúdo Principal -->
+  <main id="conteudo-principal" tabindex="-1">
+
+    <!--Objetos Encontrados -->
+    <section id="secao-encontrados" aria-labelledby="titulo-encontrados">
+      <h2 id="titulo-encontrados">Objetos Encontrados Recentemente</h2>
+
+      <article class="cartao">
+        <h3>Garrafa Térmica Azul</h3>
+        <p><strong>Local encontrado:</strong> Auditorio Principal</p>
+        <p><strong>Data:</strong> 22/11/2026 · <strong>Status:</strong> Aguardando retirada na secretaria</p>
+      </article>
+
+      <article class="cartao">
+        <h3>Chaveiro com 3 chaves</h3>
+        <p><strong>Local encontrado:</strong> sala de Aula (Tuma F, tarde)</p>
+        <p><strong>Data:</strong> 01/11/2026 · <strong>Status:</strong> Aguardando retirada na secretaria</p>
+      </article>
+    </section>
+
+    <!-- Objetos Perdidos -->
+    <section id="secao-perdidos" aria-labelledby="titulo-perdidos">
+      <h2 id="titulo-perdidos">Objetos Perdidos</h2>
+
+      <article class="cartao">
+        <h3>Caderno Capa Preta</h3>
+        <p><strong>Último local visto:</strong> Biblioteca</p>
+        <p><strong>Data:</strong> 15/11/2026 · <strong>Status:</strong> Procurando dono(a)</p>
+      </article>
+    </section>
+
+    <!--Cadastro -->
+    <section id="secao-registro" aria-labelledby="titulo-registro">
+      <h2 id="titulo-registro">Registrar Item Achado ou Perdido</h2>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Informações do Objeto</legend>
+
+          <label for="tipo-ocorrencia">Tipo de registro</label>
+          <select id="tipo-ocorrencia" name="tipo" required>
+            <option value="achado">Encontrei um objeto</option>
+            <option value="perdido">Perdi um objeto</option>
+          </select>
+
+          <label for="nome-objeto">Nome do objeto</label>
+          <input id="nome-objeto" name="objeto" type="text" required>
+
+          <label for="local-ocorrencia">Local onde foi achado ou perdido</label>
+          <input id="local-ocorrencia" name="local" type="text" required>
+
+          <label for="data-ocorrencia">Data da ocorrência</label>
+          <input id="data-ocorrencia" name="data" type="date" required>
+
+          <p>Leve o itém na secretaria ou vá busca-lo em caso de retirada.</p>
+
+          <button type="submit">Cadastrar Item</button>
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>Achados e Perdidos · JovemTech · Versão 1.0</p>
+  </footer>
+</body>
+</html>
+
