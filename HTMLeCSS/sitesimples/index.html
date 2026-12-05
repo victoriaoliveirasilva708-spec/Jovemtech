@@ -11,78 +11,124 @@
   <!--Skip Link-->
   <a href="#conteudo-principal" class="skip-link">Ir para o conteúdo principal</a>
 
-  <header>
-    <h1>Achados e Perdidos</h1>
+  <header class="cabecalho">
+    <h1 class="cabecalho__titulo">Achados e Perdidos</h1>
     <p>Consulte no sistema se seu objeto foi cadastrado ou cadastre um objeto encontrado.Produtos são retirados e armazenados na secretaria.</p>
     <p>Caso tenha achado um objeto, cadastre o item e leve na secretaria.</p>
   </header>
 
   <!-- Navegação -->
-  <nav aria-label="Menu principal">
-    <ul>
-      <li><a href="#secao-encontrados">Objetos Encontrados</a></li>
-      <li><a href="#secao-perdidos">Objetos Perdidos</a></li>
-      <li><a href="#secao-registro">Registrar Objeto</a></li>
+  <nav class="menu" aria-label="Menu principal">
+    <ul class="menu__lista">
+      <li><a class="menu__link" href="#secao-encontrados">Objetos Encontrados</a></li>
+      <li><a class="menu__link" href="#secao-perdidos">Objetos Perdidos</a></li>
+      <li><a class="menu__link" href="#secao-registro">Registrar Objeto</a></li>
     </ul>
   </nav>
 
   <!--Conteúdo Principal -->
-  <main id="conteudo-principal" tabindex="-1">
+  <main class="conteudo" id="conteudo-principal" tabindex="-1">
 
     <!--Objetos Encontrados -->
-    <section id="secao-encontrados" aria-labelledby="titulo-encontrados">
-      <h2 id="titulo-encontrados">Objetos Encontrados Recentemente</h2>
+    <section class="secao" id="secao-encontrados" aria-labelledby="titulo-encontrados">
+      <h2 class="secao__titulo" id="titulo-encontrados">Objetos Encontrados Recentemente</h2>
 
-      <article class="cartao">
-        <h3>Garrafa Térmica Azul</h3>
-        <p><strong>Local encontrado:</strong> Auditorio Principal</p>
-        <p><strong>Data:</strong> 22/11/2026 · <strong>Status:</strong> Aguardando retirada na secretaria</p>
-      </article>
+      <div class="secao__lista">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Garrafa Térmica Azul</h3>
+          <p class="cartao__info"><strong>Local encontrado:</strong> Auditorio Principal</p>
+          <p class="cartao__info"><strong>Data:</strong> 22/11/2026</p>
+          <p class="cartao__info"><strong>Status:</strong> <span class="selo selo--aguardando">Aguardando retirada na secretaria</span></p>
+        </article>
 
-      <article class="cartao">
-        <h3>Chaveiro com 3 chaves</h3>
-        <p><strong>Local encontrado:</strong> sala de Aula (Tuma F, tarde)</p>
-        <p><strong>Data:</strong> 01/11/2026 · <strong>Status:</strong> Aguardando retirada na secretaria</p>
-      </article>
+        <article class="cartao">
+          <h3 class="cartao__titulo">Chaveiro com 3 chaves</h3>
+          <p class="cartao__info"><strong>Local encontrado:</strong> sala de Aula (Tuma F, tarde)</p>
+          <p class="cartao__info"><strong>Data:</strong> 01/11/2026</p>
+          <p class="cartao__info"><strong>Status:</strong> <span class="selo selo--aguardando">Aguardando retirada na secretaria</span></p>
+        </article>
+      </div>
     </section>
 
     <!-- Objetos Perdidos -->
-    <section id="secao-perdidos" aria-labelledby="titulo-perdidos">
-      <h2 id="titulo-perdidos">Objetos Perdidos</h2>
+    <section class="secao" id="secao-perdidos" aria-labelledby="titulo-perdidos">
+      <h2 class="secao__titulo" id="titulo-perdidos">Objetos Perdidos</h2>
 
-      <article class="cartao">
-        <h3>Caderno Capa Preta</h3>
-        <p><strong>Último local visto:</strong> Biblioteca</p>
-        <p><strong>Data:</strong> 15/11/2026 · <strong>Status:</strong> Procurando dono(a)</p>
-      </article>
+      <div class="secao__lista">
+        <article class="cartao">
+          <h3 class="cartao__titulo">Caderno Capa Preta</h3>
+          <p class="cartao__info"><strong>Último local visto:</strong> Biblioteca</p>
+          <p class="cartao__info"><strong>Data:</strong> 15/11/2026</p>
+          <p class="cartao__info"><strong>Status:</strong> <span class="selo selo--procurando">Procurando dono(a)</span></p>
+        </article>
+      </div>
     </section>
 
     <!--Cadastro -->
-    <section id="secao-registro" aria-labelledby="titulo-registro">
-      <h2 id="titulo-registro">Registrar Item Achado ou Perdido</h2>
+    <section class="secao" id="secao-registro" aria-labelledby="titulo-registro">
+      <h2 class="secao__titulo" id="titulo-registro">Registrar Item Achado ou Perdido</h2>
 
-      <form action="#" method="post">
-        <fieldset>
-          <legend>Informações do Objeto</legend>
+      <!--
+        novalidate: o navegador não mostra o balão padrão; quem mostra o erro é o nosso script,
+        mas as regras (required, minlength, pattern, max) continuam sendo as nativas do HTML.
+      -->
+      <form class="formulario" action="#" method="post" aria-labelledby="titulo-registro" novalidate>
+        <fieldset class="formulario__grupo">
+          <legend class="formulario__legenda">Informações do Objeto</legend>
 
-          <label for="tipo-ocorrencia">Tipo de registro</label>
-          <select id="tipo-ocorrencia" name="tipo" required>
+          <p class="formulario__dica">Campos sem “(opcional)” são obrigatórios.</p>
+
+          <!-- 1. Select (tipo de registro) -->
+          <label class="formulario__rotulo" for="tipo-ocorrencia">Tipo de registro</label>
+          <select class="formulario__campo" id="tipo-ocorrencia" name="tipo"
+                  required aria-required="true" aria-describedby="erro-tipo-ocorrencia">
+            <option value="">Selecione uma opção...</option>
             <option value="achado">Encontrei um objeto</option>
             <option value="perdido">Perdi um objeto</option>
           </select>
+          <p class="formulario__erro" id="erro-tipo-ocorrencia" role="alert" hidden></p>
 
-          <label for="nome-objeto">Nome do objeto</label>
-          <input id="nome-objeto" name="objeto" type="text" required>
+          <!-- 2. Texto com tamanho mínimo -->
+          <label class="formulario__rotulo" for="nome-objeto">Nome do objeto</label>
+          <input class="formulario__campo" id="nome-objeto" name="objeto" type="text"
+                 minlength="3" placeholder="Ex.: Garrafa térmica azul"
+                 required aria-required="true" aria-describedby="erro-nome-objeto">
+          <p class="formulario__erro" id="erro-nome-objeto" role="alert" hidden></p>
 
-          <label for="local-ocorrencia">Local onde foi achado ou perdido</label>
-          <input id="local-ocorrencia" name="local" type="text" required>
+          <!-- 3. Texto -->
+          <label class="formulario__rotulo" for="local-ocorrencia">Local onde foi achado ou perdido</label>
+          <input class="formulario__campo" id="local-ocorrencia" name="local" type="text"
+                 placeholder="Ex.: Biblioteca"
+                 required aria-required="true" aria-describedby="erro-local-ocorrencia">
+          <p class="formulario__erro" id="erro-local-ocorrencia" role="alert" hidden></p>
 
-          <label for="data-ocorrencia">Data da ocorrência</label>
-          <input id="data-ocorrencia" name="data" type="date" required>
+          <!-- 4. Data com limite máximo (não pode ser futura) -->
+          <label class="formulario__rotulo" for="data-ocorrencia">Data da ocorrência</label>
+          <input class="formulario__campo" id="data-ocorrencia" name="data" type="date"
+                 max="2026-12-05"
+                 required aria-required="true" aria-describedby="erro-data-ocorrencia">
+          <p class="formulario__erro" id="erro-data-ocorrencia" role="alert" hidden></p>
 
-          <p>Leve o itém na secretaria ou vá busca-lo em caso de retirada.</p>
+          <!-- 5. Nome (opcional) -->
+          <label class="formulario__rotulo" for="nome-contato">Seu nome (opcional)</label>
+          <input class="formulario__campo" id="nome-contato" name="nome" type="text"
+                 autocomplete="name" placeholder="Ex.: Maria Silva Santos">
 
-          <button type="submit">Cadastrar Item</button>
+          <!-- 6. Telefone (opcional) com formato exigido -->
+          <label class="formulario__rotulo" for="telefone-contato">Seu telefone (opcional)</label>
+          <input class="formulario__campo" id="telefone-contato" name="telefone" type="tel"
+                 inputmode="tel" autocomplete="tel" placeholder="(79) 99999-9999"
+                 pattern="\(?[0-9]{2}\)?\s?9?[0-9]{4}-?[0-9]{4}" title="Formato (79) 99999-9999"
+                 aria-describedby="ajuda-telefone erro-telefone-contato">
+          <small class="formulario__dica" id="ajuda-telefone">Use DDD e número, como (79) 99999-9999.</small>
+          <p class="formulario__erro" id="erro-telefone-contato" role="alert" hidden></p>
+
+          <p class="formulario__ajuda">Leve o itém na secretaria ou vá busca-lo em caso de retirada.</p>
+
+          <button class="botao" type="submit">Cadastrar Item</button>
+
+          <!-- Aviso de sucesso: lido pelo leitor de tela sem interromper -->
+          <p class="formulario__status" id="aviso" role="status" aria-live="polite"></p>
         </fieldset>
       </form>
     </section>
@@ -90,9 +136,80 @@
   </main>
 
   <!-- Rodapé -->
-  <footer>
+  <footer class="rodape">
     <p>Achados e Perdidos · JovemTech · Versão 1.0</p>
   </footer>
+
+  <script>
+//Validação de possiveis erros
+    const form = document.querySelector(".formulario");
+    const aviso = document.getElementById("aviso");
+
+    // Data máxima = hoje, para o campo nunca aceitar data futura
+    const hoje = new Date();
+    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoje.getDate()).padStart(2, "0");
+    document.getElementById("data-ocorrencia").max = `${hoje.getFullYear()}-${mes}-${dia}`;
+
+    // Mensagem para cada tipo de erro de cada campo
+    const mensagens = {
+      "tipo-ocorrencia":  { valueMissing: "Escolha o tipo de registro." },
+      "nome-objeto":      { valueMissing: "Informe o nome do objeto.",
+                            tooShort: "O nome do objeto deve ter pelo menos 3 letras." },
+      "local-ocorrencia": { valueMissing: "Informe o local onde foi achado ou perdido." },
+      "data-ocorrencia":  { valueMissing: "Informe a data da ocorrência.",
+                            badInput: "Digite uma data válida.",
+                            rangeOverflow: "A data não pode ser futura." },
+      "telefone-contato": { patternMismatch: "Telefone fora do formato. Use (79) 99999-9999." }
+    };
+
+    // Valida um campo: mostra ou limpa o erro e atualiza o aria-invalid
+    function validarCampo(campo) {
+      const erro = document.getElementById("erro-" + campo.id);
+      if (!erro) return true; // campo sem regra (ex.: nome opcional)
+
+      if (campo.checkValidity()) {
+        erro.textContent = "";
+        erro.hidden = true;
+        campo.setAttribute("aria-invalid", "false");
+        return true;
+      }
+
+      const tipos = mensagens[campo.id] || {};
+      const chave = Object.keys(tipos).find((k) => campo.validity[k]);
+      erro.textContent = tipos[chave] || campo.validationMessage;
+      erro.hidden = false;
+      campo.setAttribute("aria-invalid", "true");
+      return false;
+    }
+
+    // Ao sair do campo, valida
+    form.addEventListener("focusout", (e) => {
+      if (e.target.matches(".formulario__campo")) validarCampo(e.target);
+    });
+
+    // Se o campo estava com erro, revalida enquanto a pessoa corrige
+    form.addEventListener("input", (e) => {
+      if (e.target.getAttribute("aria-invalid") === "true") validarCampo(e.target);
+    });
+
+    // Ao enviar: valida tudo e leva o foco para o primeiro erro
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      aviso.textContent = "";
+
+      let primeiroInvalido = null;
+      form.querySelectorAll(".formulario__campo").forEach((campo) => {
+        if (!validarCampo(campo) && !primeiroInvalido) primeiroInvalido = campo;
+      });
+
+      if (primeiroInvalido) {
+        primeiroInvalido.focus();
+        return;
+      }
+      aviso.textContent = "Registro enviado com sucesso.";
+      form.reset();
+    });
+  </script>
 </body>
 </html>
-
